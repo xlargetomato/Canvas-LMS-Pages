@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit 1 – School Life</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    padding: 20px;
+    color: #333;
+  }
+  h1, h2 {
+    text-align: center;
+    color: #2c3e50;
+  }
+  .section {
+    background-color: #fff;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 800px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+  }
+  .vocab-word {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .vocab-translation {
+    display: none;
+    margin-left: 10px;
+    color: #e74c3c;
+    font-weight: bold;
+  }
+  .quiz-question {
+    margin: 15px 0;
+  }
+  .quiz-option {
+    display: block;
+    padding: 8px;
+    margin: 5px 0;
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  .quiz-option.correct {
+    background-color: #2ecc71;
+  }
+  .quiz-option.wrong {
+    background-color: #e74c3c;
+  }
+  audio, video {
+    display: block;
+    margin: 10px auto;
+    max-width: 100%;
+  }
+  img {
+    display: block;
+    margin: 10px auto;
+    max-width: 100%;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+  }
+  #quiz-result {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Unit 1 – School Life</h1>
+
+<!-- Lesson 1: Vocabulary -->
+<div class="section" id="lesson1">
+  <h2>Lesson 1 – Vocabulary</h2>
+
+  <p>Click on a word to see the Arabic translation:</p>
+  <div>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Subject
+      <span class="vocab-translation">مادة دراسية</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Schedule
+      <span class="vocab-translation">جدول الحصص</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Homework
+      <span class="vocab-translation">واجب منزلي</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Break
+      <span class="vocab-translation">فسحة / استراحة</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Classroom
+      <span class="vocab-translation">فصل دراسي</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Teacher
+      <span class="vocab-translation">معلم</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Student
+      <span class="vocab-translation">طالب</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Exam
+      <span class="vocab-translation">اختبار</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Lesson
+      <span class="vocab-translation">درس</span>
+    </span>
+    <span class="vocab-word" onclick="toggleTranslation(this)">Activity
+      <span class="vocab-translation">نشاط</span>
+    </span>
+  </div>
+
+  <video controls>
+    <source src="video_lesson1.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <img src="school_image.jpg" alt="School">
+
+  <audio controls>
+    <source src="audio_lesson1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+</div>
+
+<!-- Lesson 2: Grammar -->
+<div class="section" id="lesson2">
+  <h2>Lesson 2 – Grammar: Present Simple</h2>
+  <p><strong>Use Present Simple for:</strong> habits, daily routine, facts.</p>
+  <p><strong>Positive:</strong> I play. / He plays.</p>
+  <p><strong>Negative:</strong> I don’t play. / He doesn’t play.</p>
+  <p><strong>Question:</strong> Do you play? / Does he play?</p>
+  <p><strong>Examples:</strong></p>
+  <ul>
+    <li>I go to school every day.</li>
+    <li>She likes English.</li>
+    <li>Do they study English?</li>
+  </ul>
+
+  <video controls>
+    <source src="video_lesson2.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <img src="grammar_image.jpg" alt="Grammar">
+
+  <audio controls>
+    <source src="audio_lesson2.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<!-- Quiz -->
+<div class="section" id="quiz">
+  <h2>Unit 1 Quiz</h2>
+
+  <div class="quiz-question">
+    <p>1. What is the Arabic translation for "Teacher"?</p>
+    <button class="quiz-option" onclick="checkAnswer(this, true)">معلم</button>
+    <button class="quiz-option" onclick="checkAnswer(this, false)">طالب</button>
+    <button class="quiz-option" onclick="checkAnswer(this, false)">درس</button>
+  </div>
+
+  <div class="quiz-question">
+    <p>2. Present Simple is used for:</p>
+    <button class="quiz-option" onclick="checkAnswer(this, true)">Habits and daily routines</button>
+    <button class="quiz-option" onclick="checkAnswer(this, false)">Actions happening right now</button>
+    <button class="quiz-option" onclick="checkAnswer(this, false)">Future plans</button>
+  </div>
+
+  <div class="quiz-question">
+    <p>3. Choose the correct negative form: "He ____ play football."</p>
+    <button class="quiz-option" onclick="checkAnswer(this, false)">don't</button>
+    <button class="quiz-option" onclick="checkAnswer(this, true)">doesn't</button>
+    <button class="quiz-option" onclick="checkAnswer(this, false)">not</button>
+  </div>
+
+  <div id="quiz-result"></div>
+</div>
+
+<script>
+function toggleTranslation(element){
+  let translation = element.querySelector('.vocab-translation');
+  translation.style.display = translation.style.display === 'inline' ? 'none' : 'inline';
+}
+
+function checkAnswer(button, correct){
+  if(correct){
+    button.classList.add('correct');
+    button.classList.remove('wrong');
+  } else {
+    button.classList.add('wrong');
+  }
+
+  // Disable all buttons in this question
+  let siblings = button.parentElement.querySelectorAll('button');
+  siblings.forEach(b => b.disabled = true);
+
+  // Update quiz result
+  let result = document.getElementById('quiz-result');
+  let score = parseInt(result.getAttribute('data-score') || '0');
+  if(correct) score++;
+  result.setAttribute('data-score', score);
+  result.textContent = "Current Score: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>
